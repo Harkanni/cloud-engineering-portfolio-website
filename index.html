@@ -254,6 +254,80 @@ section > .wrap > h2{margin-bottom:clamp(1.6rem,4vw,2.6rem)}
 .contact .btn-line:hover{border-color:var(--paper);color:var(--paper)}
 .contact a:focus-visible{outline-color:var(--paper)}
 .foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem;margin-top:4rem;padding-top:1.5rem;border-top:1px solid color-mix(in srgb,var(--paper) 22%,var(--ink));font-size:.88rem;color:color-mix(in srgb,var(--paper) 65%,var(--ink))}
+
+/* header follows the section beneath it */
+.top{transition:background .25s,color .25s,border-color .25s}
+@media (min-width:881px){
+  .top.on-dark{--paper:#13233A;--ink:#EAF0F8;--ink-soft:#BACADF;--rule:#2E476B;--accent:#8FA8FF;color:var(--ink);background:color-mix(in srgb,#13233A 94%,transparent)}
+}
+
+/* desktop layout */
+@media (min-width:1001px){
+  :root{--wrap:min(1360px,88vw)}
+  .wrap{padding:0}
+  h2{font-size:clamp(3rem,4vw,3.9rem)}
+
+  .hero{padding:3rem 0;min-height:min(calc(100vh - 64px),860px);display:grid;align-items:center}
+  .hero > .wrap{width:100%}
+  .hero-grid{grid-template-columns:minmax(0,1.35fr) minmax(0,.75fr);grid-template-rows:auto auto}
+  h1{font-size:clamp(5rem,8.2vw,8rem)}
+  .hi{font-size:.36em}
+  .role{font-size:1.6rem}
+  .statement{font-size:clamp(2rem,2.7vw,2.6rem);margin-top:2rem;padding-top:1.8rem}
+  .lede{font-size:1.18rem}
+  .portrait{max-width:430px}
+
+  .ground{padding-top:3.4rem;scroll-margin-top:64px}
+  .work{scroll-margin-top:30px}
+  .ground > .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:0 3rem;align-items:end}
+  .ground .intro{grid-column:1;margin:1rem 0 3.2rem;font-size:1.18rem}
+  .ground > .wrap > h2{grid-column:1}
+  .app{grid-column:2;grid-row:1 / span 2;width:100%;max-width:34rem;justify-self:end;align-self:end}
+  .app p{padding:1.8rem 1.2rem 3rem;font-size:1.7rem}
+  .layer{padding:2rem 0 2.6rem}
+  .layer .wrap{grid-template-columns:minmax(0,.9fr) minmax(0,1.2fr) minmax(0,1.1fr);gap:3rem;align-items:center}
+  .layer h3{white-space:nowrap;font-size:clamp(1.5rem,1.9vw,1.9rem)}
+
+  .big h3{font-size:clamp(2rem,2.7vw,2.6rem);max-width:none}
+  .cw{gap:4rem;margin-top:1.4rem}
+  .seen{gap:4rem}
+  .jobs{grid-template-rows:repeat(6,auto);gap:0 1.6rem}
+  .job{display:grid;grid-row:span 6;grid-template-rows:subgrid;row-gap:1.2rem;padding:2rem}
+  .job .got{margin-top:0}
+
+  .exp{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:5rem;align-items:start}
+  .exp .creds{position:sticky;top:104px;grid-template-columns:1fr;gap:2.4rem;margin:0;padding:0;border:0}
+  .timeline::before{left:11.5rem}
+  .timeline li{grid-template-columns:10.5rem minmax(0,1fr)}
+  .timeline li::after{left:calc(11.5rem - 4px)}
+  .when{white-space:nowrap}
+  .timeline h3{font-size:1.35rem}
+
+  .contact > .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:0 5rem;align-items:start}
+  .contact h2{grid-column:1;grid-row:1 / span 2;margin:0}
+  .contact p,.contact .actions{grid-column:2}
+  .contact p{margin-top:.4rem}
+  .contact .foot{grid-column:1 / -1}
+  .contact .actions{display:grid;grid-template-columns:repeat(3,auto);justify-content:start}
+  .contact .btn-solid{grid-column:1 / -1;justify-self:start}
+}
+@media (min-width:1001px) and (max-width:1250px){
+  .layer h3{white-space:normal}
+}
+@media (min-width:1001px) and (max-width:1400px){
+  .ground{padding-top:2.4rem}
+  .ground .intro{margin:.8rem 0 2.4rem;font-size:1.08rem}
+  .app p{padding:1.1rem 1.2rem 2.2rem;font-size:1.5rem}
+  .layer{padding:1.3rem 0 1.9rem}
+  .layer .wrap{grid-template-columns:minmax(0,1fr) minmax(0,1.35fr) minmax(0,1.1fr);gap:2rem}
+  .layer p{font-size:1rem;line-height:1.5}
+}
+@media (min-width:1700px){
+  html{font-size:112.5%}
+  :root{--wrap:min(1560px,84vw)}
+  .hero{min-height:min(calc(100vh - 64px),980px)}
+  .portrait{max-width:500px}
+}
 </style>
 </head>
 <body>
@@ -377,7 +451,7 @@ section > .wrap > h2{margin-bottom:clamp(1.6rem,4vw,2.6rem)}
         <a href="https://github.com/Harkanni/starttech-infra" target="_blank" rel="noopener">View the code</a>
       </article>
       <article class="job" id="huddle">
-        <h3>Huddle: a messaging app from a 19-person team</h3>
+        <h3>Huddle: a messaging app from a <span style="white-space:nowrap">19-person</span> team</h3>
         <div><h4>The challenge</h4><p>Get a team messaging app ready for demo day, with 19 people working on it at once.</p></div>
         <div><h4>What I did</h4><p>I managed the infrastructure on Render and coordinated the team and its deployment strategy.</p></div>
         <div class="got"><h4>The result</h4><span class="num">1 week</span><span>to meet the sprint goal, against a two-week plan</span></div>
@@ -391,6 +465,7 @@ section > .wrap > h2{margin-bottom:clamp(1.6rem,4vw,2.6rem)}
 <section id="experience">
   <div class="wrap">
     <h2>Experience</h2>
+    <div class="exp">
     <ol class="timeline">
       <li class="now">
         <div class="when">Oct 2026 to now</div>
@@ -434,6 +509,7 @@ section > .wrap > h2{margin-bottom:clamp(1.6rem,4vw,2.6rem)}
         </ul>
       </div>
     </div>
+    </div>
   </div>
 </section>
 
@@ -464,6 +540,7 @@ section > .wrap > h2{margin-bottom:clamp(1.6rem,4vw,2.6rem)}
     var current = root.getAttribute('data-theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
     var next = current === 'dark' ? 'light' : 'dark';
     root.setAttribute('data-theme', next);
+    dispatchEvent(new Event('resize'));
     try { localStorage.setItem('theme', next); } catch(e){}
   });
 
@@ -482,7 +559,12 @@ section > .wrap > h2{margin-bottom:clamp(1.6rem,4vw,2.6rem)}
   var portrait = document.querySelector('.portrait');
   var tl = document.querySelector('.timeline');
   var ticking = false;
+  var topBar = document.querySelector('.top'), darks = document.querySelectorAll('.work, .contact');
+  // in the dark theme the contact section is light, so the header keeps its own colours there
+  function isDark(){ return (root.getAttribute('data-theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')) === 'dark'; }
   function onScroll(){
+    var dark = Array.prototype.some.call(darks, function(s){ var b = s.getBoundingClientRect(); return b.top < 40 && b.bottom > 40; });
+    topBar.classList.toggle('on-dark', dark && !isDark());
     var h = document.documentElement.scrollHeight - innerHeight;
     bar.style.transform = 'scaleX(' + (h > 0 ? Math.min(1, scrollY / h) : 0) + ')';
     if (anim){
@@ -510,7 +592,7 @@ section > .wrap > h2{margin-bottom:clamp(1.6rem,4vw,2.6rem)}
 
   // reveal on scroll (desktop only)
   if (anim && 'IntersectionObserver' in window){
-    var groups = [['.layer .wrap',''],['.map',''],['.seen',''],['.job',''],['.timeline li',''],['.creds > div',''],['.contact h2',''],['.contact p',''],['.contact .actions','']];
+    var groups = [['.map',''],['.seen',''],['.job',''],['.timeline li',''],['.creds > div',''],['.contact h2',''],['.contact p',''],['.contact .actions','']];
     var revealIO = new IntersectionObserver(function(entries){
       entries.forEach(function(e){
         if (e.isIntersecting){
@@ -518,7 +600,7 @@ section > .wrap > h2{margin-bottom:clamp(1.6rem,4vw,2.6rem)}
           revealIO.unobserve(e.target);
         }
       });
-    }, {rootMargin:'0px 0px -12% 0px', threshold:0.08});
+    }, {rootMargin:'0px', threshold:0.01});
     groups.forEach(function(g){
       document.querySelectorAll(g[0]).forEach(function(el){
         var sibs = Array.prototype.filter.call(el.parentNode.children, function(x){ return x.matches(g[0]); });
