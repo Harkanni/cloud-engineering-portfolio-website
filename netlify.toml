@@ -1,4 +1,4 @@
-# Backup deployment on Netlify. The site is a single static file, so no build step is needed.
+# Netlify hosts this site. The site is a single static file, so no build step is needed.
 [build]
   publish = "."
   command = ""

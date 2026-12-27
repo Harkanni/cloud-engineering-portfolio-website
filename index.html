@@ -605,12 +605,12 @@ code{font-family:var(--mono);font-size:.86em;background:color-mix(in srgb,var(--
 
       <article class="feature">
         <p class="context">The site you're reading</p>
-        <h3>This portfolio: static hosting built like production</h3>
-        <p>This site is provisioned with Terraform and served from Amazon S3 through CloudFront. A separate Netlify deployment of the same build is kept as a backup, so there is always a second place to serve it from.</p>
+        <h3>This portfolio: from S3 and CloudFront to Netlify</h3>
+        <p>I first hosted this site on Amazon S3 behind CloudFront, provisioned with Terraform, with Netlify as the backup. When I retired that AWS account, Netlify took over as the main host.</p>
         <ul class="built">
-          <li>Reusable Terraform modules for S3, CloudFront and IAM.</li>
-          <li>GitHub Actions uploads each build to S3 and invalidates the CloudFront cache on every push to main.</li>
-          <li>Infrastructure and site code live in separate repositories, with the race conditions between their pipelines resolved.</li>
+          <li>Wrote reusable Terraform modules for S3, CloudFront and IAM.</li>
+          <li>Built a GitHub Actions pipeline that uploaded each build to S3 and invalidated the CloudFront cache.</li>
+          <li>Kept a second copy on Netlify, so the site still had a home when the AWS hosting ended. Netlify now deploys every push to main.</li>
         </ul>
         <ul class="tags" aria-label="Technologies used"><li>Terraform</li><li>S3</li><li>CloudFront</li><li>GitHub Actions</li><li>Netlify</li></ul>
       </article>
@@ -841,7 +841,7 @@ code{font-family:var(--mono);font-size:.86em;background:color-mix(in srgb,var(--
     <div class="foot">
       <span>Akanni Emmanuel, Lagos, Nigeria</span>
       <span>+234 805 997 4620</span>
-      <span class="hosting">Served from Amazon S3 through CloudFront, provisioned with Terraform, with a Netlify backup.</span>
+      <span class="hosting">Hosted on Netlify, deployed from GitHub.</span>
     </div>
   </div>
 </section>
